@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.eadx.bol</groupId>
+        <artifactId>bol-parent</artifactId>
+        <version>1.0.1</version>
+    </parent>
+
+    <artifactId>bol-app</artifactId>
+    <name>bol-app</name>
+    <description>BOL runtime jar</description>
+
+    <properties>
+        <sapjco.native.dir>${project.basedir}/odp</sapjco.native.dir>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.eadx.bol</groupId>
+            <artifactId>bol-adapter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- The test-jar of bol-adapter with the shared test helpers comes from profile adapter-test-helpers. -->
+        <dependency>
+            <groupId>com.eadx.bol</groupId>
+            <artifactId>bol-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-tomcat</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jetty</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-beans</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.retry</groupId>
+            <artifactId>spring-retry</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.avro</groupId>
+            <artifactId>avro</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.confluent</groupId>
+            <artifactId>kafka-avro-serializer</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.confluent</groupId>
+            <artifactId>kafka-schema-registry-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jayway.jsonpath</groupId>
+            <artifactId>json-path</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sap.conn.jco</groupId>
+            <artifactId>com.sap.conn.jco.sapjco3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
+        </dependency>
+        <!--Monitoring-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-actuator-autoconfigure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-csv</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+
+        <!--TEST-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.opentest4j</groupId>
+            <artifactId>opentest4j</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-test-autoconfigure</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <!-- The test compile adds -implicit:class to the root's lint: on an incremental compile javac reaches
+                     the MapStruct implementation left in target/generated-test-sources/test-annotations by the
+                     earlier run only implicitly, warns "Implicitly compiled files were not subject to annotation
+                     processing", and failOnWarning fails the build. The main compile keeps the root's arguments. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <compilerArgs combine.children="append">
+                                <arg>-implicit:class</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- PMD of the gate also reads the broker smoke tests, though they compile only under broker-smoke -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <configuration>
+                    <testSourceRoots combine.children="append">
+                        <testSourceRoot>${project.basedir}/src/smoke-test/java</testSourceRoot>
+                    </testSourceRoots>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Checkstyle of the gate also reads the broker smoke tests, though they compile only under broker-smoke -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <configuration>
+                    <testSourceDirectories combine.children="append">
+                        <testSourceDirectory>${project.basedir}/src/smoke-test/java</testSourceDirectory>
+                    </testSourceDirectories>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- The main artifact stays a plain library jar that other modules can depend on;
+                         the executable jar is attached beside it under the classifier exec -->
+                    <classifier>exec</classifier>
+                    <!-- Lombok is a compile-time annotation processor: keep it out of BOOT-INF/lib -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <!-- The replay rig as a test-jar: install also installs the tests jar of this module,
+                         narrowed to the app.replay package (the rig, its nested classes and the package's tests)
+                         and the shared test helpers listed below, among them the abstract RoleContextTest.
+                         No test resources ride in it.
+                         -Dmaven.test.skip=true skips this goal. -->
+                    <execution>
+                        <id>replay-rig</id>
+                        <goals>
+                            <goal>test-jar</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>com/eadx/bol/odptokafka/app/replay/*.class</include>
+                                <include>com/eadx/bol/odptokafka/app/GeneratedTypes*.class</include>
+                                <include>com/eadx/bol/odptokafka/app/MutableClock*.class</include>
+                                <include>com/eadx/bol/odptokafka/app/SapPlaceholders*.class</include>
+                                <include>com/eadx/bol/odptokafka/app/TestXml.class</include>
+                                <include>com/eadx/bol/odptokafka/app/roles/RoleContextTest.class</include>
+                                <include>com/eadx/bol/odptokafka/app/roles/RoleProperties*.class</include>
+                                <include>com/eadx/bol/odptokafka/app/roles/RoleStartup*.class</include>
+                                <include>com/eadx/bol/odptokafka/app/settings/SettingsRunner*.class</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Third-party licence report: every build writes target/generated-sources/license/THIRD-PARTY-bol-app.txt,
+                 which the plugin adds to the resources, so the jar ships it as BOOT-INF/classes/THIRD-PARTY-bol-app.txt.
+                 A runtime library without a licence fails the build (failOnMissing); its licence then goes into
+                 src/license/override-THIRD-PARTY.properties with its source. Checked by tools/licences/check-app-libraries.sh. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <version>${license-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>third-party-report</id>
+                        <goals>
+                            <goal>add-third-party</goal>
+                        </goals>
+                        <configuration>
+                            <thirdPartyFilename>THIRD-PARTY-bol-app.txt</thirdPartyFilename>
+                            <fileTemplate>${project.basedir}/src/license/third-party.ftl</fileTemplate>
+                            <overrideFile>${project.basedir}/src/license/override-THIRD-PARTY.properties</overrideFile>
+                            <!-- What the jar bundles, without the three bol-* module jars. provided stays in:
+                                 the repackaged jar ships provided dependencies in BOOT-INF/lib, except lombok,
+                                 which spring-boot-maven-plugin excludes and excludedArtifacts drops here.
+                                 The plugin matches the regexes with matches() against groupId:artifactId, wrapped as
+                                 [^:]*(group)[^:]*:[^:]+ and [^:]+:[^:]*(artifact)[^:]*. In the artifact one the lookbehind
+                                 (?<=:) (written &lt; in XML) and the $ anchor each name to the whole artifactId;
+                                 excludedGroups keeps its ^. -->
+                            <excludedScopes>test,system</excludedScopes>
+                            <excludedGroups>^com\.eadx\.bol</excludedGroups>
+                            <!-- Dependencies that spring-boot-maven-plugin leaves out of the jar: the starters (manifest
+                                 Spring-Boot-Jar-Type: dependencies-starter), the annotation processor
+                                 spring-boot-configuration-processor and lombok (excluded in its configuration above) -->
+                            <excludedArtifacts>(?&lt;=:)(spring-boot-starter(-.+)?|spring-boot-configuration-processor|lombok)$</excludedArtifacts>
+                            <failOnMissing>true</failOnMissing>
+                            <!-- The plugin skips a report it deems up to date, which it judges by the module pom only:
+                                 a dependency change in the root pom then leaves a stale report in the jar -->
+                            <force>true</force>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>@{argLine} -Djava.library.path=${sapjco.native.dir}</argLine>
+                    <systemPropertyVariables>
+                        <sapjco.native.dir>${sapjco.native.dir}</sapjco.native.dir>
+                        <sapjco.version>${com.sap.conn.jco.sapjco3.version}</sapjco.version>
+                    </systemPropertyVariables>
+                </configuration>
+                <!-- JCo holds one destination provider per JVM, and the replay test classes register theirs
+                     for the JVM's lifetime. DestinationProviderLifecycleTest needs a JVM in which no other
+                     test has registered one, so it runs in an execution (and fork) of its own. The class carries
+                     the JUnit tag jco-provider-own-jvm: default-test excludes the tag and the own-JVM execution
+                     selects only it. Tag filters apply on top of -Dtest (which replaces includes and excludes),
+                     so -Dtest=X runs X once, in the execution its tag assigns. -->
+                <executions>
+                    <execution>
+                        <id>default-test</id>
+                        <configuration>
+                            <excludes>
+                                <!-- Surefire's default exclude, which an explicit excludes list replaces -->
+                                <exclude>**/*$*</exclude>
+                                <exclude>**/DestinationProviderLifecycleTest.java</exclude>
+                            </excludes>
+                            <excludedGroups>jco-provider-own-jvm</excludedGroups>
+                            <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>jco-provider-own-jvm</id>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>**/DestinationProviderLifecycleTest.java</include>
+                            </includes>
+                            <groups>jco-provider-own-jvm</groups>
+                            <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- The test helpers bol-app's tests share with bol-adapter (TestTableCatalogs, OdpServiceTestAccess,
+             GlobalMeterRegistry, FixedViewClassType, SlotTaskFactories), from the test-jar
+             that README step 2 installs.
+             -Dmaven.test.skip=true makes bol-adapter install no test-jar and skips bol-app's test compile, so the
+             dependency is left out then (same activation pattern as bol-coverage's skip-gate-with-maven-test-skip). -->
+        <profile>
+            <id>adapter-test-helpers</id>
+            <activation>
+                <property>
+                    <name>maven.test.skip</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>com.eadx.bol</groupId>
+                    <artifactId>bol-adapter</artifactId>
+                    <version>${project.version}</version>
+                    <type>test-jar</type>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+        <!-- Opt-in broker smoke tests (need Docker), added to any test run. The pre-merge gate (at the root):
+             ./mvnw test -Ptools-check,broker-smoke. The smoke tests alone (at the root):
+             ./mvnw test -Pbroker-smoke -Dbroker-smoke.tests=SampleTableTopicBrokerTest -pl bol-app -->
+        <profile>
+            <id>broker-smoke</id>
+            <properties>
+                <!-- the smoke tests to run; -Dbroker-smoke.tests=SampleTableTopicBrokerTest runs one -->
+                <broker-smoke.tests>SampleTableTopicBrokerTest</broker-smoke.tests>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>org.testcontainers</groupId>
+                    <artifactId>junit-jupiter</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.testcontainers</groupId>
+                    <artifactId>kafka</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <!-- commons-compress 1.26.2 (managed in the root) needs commons-codec, which
+                     Testcontainers' tar copy reaches; version set by the root's commons-codec.version
+                     Boot override -->
+                <dependency>
+                    <groupId>commons-codec</groupId>
+                    <artifactId>commons-codec</artifactId>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>add-smoke-test-source</id>
+                                <phase>generate-test-sources</phase>
+                                <goals>
+                                    <goal>add-test-source</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>${project.basedir}/src/smoke-test/java</source>
+                                    </sources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <!-- the default tests keep running; the smoke tests run once, in an execution of
+                             their own after them -->
+                        <executions>
+                            <execution>
+                                <id>default-test</id>
+                                <configuration>
+                                    <excludes combine.children="append">
+                                        <exclude>**/app/smoke/**</exclude>
+                                    </excludes>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>broker-smoke</id>
+                                <goals>
+                                    <goal>test</goal>
+                                </goals>
+                                <configuration>
+                                    <test>${broker-smoke.tests}</test>
+                                    <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+                                    <forkedProcessTimeoutInSeconds>1200</forkedProcessTimeoutInSeconds>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <!-- -Dbroker-smoke.tests=X with -Pbroker-smoke runs only the smoke tests X: bol-app's own tests are skipped -->
+        <profile>
+            <id>broker-smoke-alone</id>
+            <activation>
+                <property>
+                    <name>broker-smoke.tests</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>default-test</id>
+                                <configuration>
+                                    <skip>true</skip>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>jco-provider-own-jvm</id>
+                                <configuration>
+                                    <skip>true</skip>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

@@ -1,0 +1,44 @@
+<configuration>
+    <!-- One line format for every appender: ISO-8601 time with milliseconds and zone offset ("xxx" prints +00:00
+         in UTC, where "XXX" would print Z), then the load's MDC fields table and loadId (empty when not set) -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd'T'HH:mm:ss.SSSxxx} %-5level [%thread] %logger{36} table=%X{table} loadId=%X{loadId} - %msg%n"/>
+
+    <!-- Default logger -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File output only under the "file" profile: one rolling file in ${LOG_PATH:-./logs}, beside stdout -->
+    <springProfile name="file">
+        <appender name="file" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_PATH:-./logs}/app.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <!-- Rollover daily or when the file size reaches 10MB, with date included in the filename -->
+                <fileNamePattern>${LOG_PATH:-./logs}/archived/app-%d{yyyy-MM-dd}.%i.log.zip</fileNamePattern>
+                <maxFileSize>10MB</maxFileSize>
+                <!-- Optional: limits the number of archived files to keep based on time or total size -->
+                <maxHistory>60</maxHistory>
+                <totalSizeCap>1GB</totalSizeCap>
+            </rollingPolicy>
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+        </appender>
+        <root>
+            <appender-ref ref="file"/>
+        </root>
+    </springProfile>
+
+    <!-- Kafka at WARN, so broker, rebalance and serializer warnings reach the log. Mute a single noisy logger
+         by name only, with the reason in a comment beside it. -->
+    <logger name="org.apache.kafka" level="warn" />
+    <logger name="io.confluent.kafka" level="warn" />
+
+    <!-- Default logging level: stdout only -->
+    <root level="info">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

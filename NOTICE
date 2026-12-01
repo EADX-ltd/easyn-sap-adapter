@@ -1,0 +1,8 @@
+BOL
+Copyright 2026 EADX
+
+This product is licensed under the Apache License, Version 2.0, subject to the
+"Commons Clause" License Condition v1.0, which withholds the right to Sell the Software (see LICENSE).
+Third-party code and binaries it contains keep their own licences; see THIRD-PARTY-NOTICES.md.
+The libraries in the bol-app jar, with version and licence, are listed in THIRD-PARTY-bol-app.txt,
+which every bol-app build generates and ships inside the jar (BOOT-INF/classes/THIRD-PARTY-bol-app.txt).

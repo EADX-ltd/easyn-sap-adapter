@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PMD rule set of the gate: the rules the static-analysis sweep fixed in hand-written code, run by `./mvnw test`
+  at process-test-classes over main and test sources of every module (configured in the root pom, execution
+  pmd-gate). Generated code under target/ is not read.
+  Left out on purpose: the noise rules of the sweep (UnitTest*, LawOfDemeter, GuardLogStatement,
+  AvoidDuplicateLiterals, SignatureDeclareThrowsException, the threading rules, UseConcurrentHashMap,
+  LooseCoupling, ExcessiveImports, TooManyMethods, complexity metrics, CloseResource, naming conventions) and the
+  default-charset rules, so a String built from bytes without a charset reaches SpotBugs (DM_DEFAULT_ENCODING).
+-->
+<ruleset name="bol"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>Project rule set of the bol gate.</description>
+
+    <!-- unused and redundant imports -->
+    <rule ref="category/java/codestyle.xml/UnnecessaryImport"/>
+    <!-- control statements without braces -->
+    <rule ref="category/java/codestyle.xml/ControlStatementBraces"/>
+    <!-- utility classes instantiable -->
+    <rule ref="category/java/design.xml/UseUtilityClass"/>
+    <!-- unused code -->
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateField"/>
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
+    <!-- Serializable classes without serialVersionUID -->
+    <rule ref="category/java/errorprone.xml/MissingSerialVersionUID"/>
+    <!-- case conversion without a locale -->
+    <rule ref="category/java/errorprone.xml/UseLocaleWithCaseConversions"/>
+
+    <!-- small PMD idioms in main code: the candidates the code base holds no hit of. UseCollectionIsEmpty,
+         SimplifyBooleanReturns, MissingOverride, UnnecessaryFullyQualifiedName, PreserveStackTrace and
+         EmptyCatchBlock are not in the set: each has hits in the code base. -->
+    <rule ref="category/java/performance.xml/AppendCharacterWithChar"/>
+    <rule ref="category/java/errorprone.xml/ReturnEmptyCollectionRatherThanNull"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryModifier"/>
+</ruleset>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+  The project Checkstyle rule set of the gate: the root pom runs it at process-test-classes in every
+  ./mvnw test (execution checkstyle-gate) over hand-written main and test sources, and a hit fails the
+  build. It holds the Javadoc standard (README, section "Static analysis reports") and the import,
+  StringBuffer, braces and utility-class rules of the review, and the limit of five parameters per
+  method and constructor (ParameterNumber).
+
+  The Javadoc standard of this project:
+
+  - Every public and protected type, method and constructor of hand-written main code has Javadoc.
+  - Exempt: a method carrying @Override (it inherits the contract); generated code under target/.
+    Getters and setters are not exempt (allowMissingPropertyJavadoc=false below).
+  - Not required: public fields, enum constants, package-private and private members.
+  - A Javadoc states the contract: what the caller gets, what null or an empty value means, which
+    exception signals which failure, and any side effect (a Kafka send, a lock, a database statement).
+    A sentence that only restates the name does not count.
+  - It runs in the gate, MAVEN_OPTS=-Djdk.xml.maxOccurLimit=100000000 ./mvnw test at the root (and in
+    every build that reaches process-test-classes); README, section "Static analysis reports", names
+    its scope and exclusions.
+-->
+<module name="Checker">
+    <!-- A local @SuppressWarnings("checkstyle:<rule>") with a reason comment silences one site -->
+    <module name="SuppressWarningsFilter"/>
+    <!-- The Javadoc standard binds main code; test trees carry class-level Javadoc only -->
+    <module name="SuppressionSingleFilter">
+        <property name="checks" value="MissingJavadocMethod"/>
+        <property name="files" value="[\\/]src[\\/](test|smoke-test)[\\/]"/>
+    </module>
+    <!-- The parameter limit binds main sources; test trees are not limited -->
+    <module name="SuppressionSingleFilter">
+        <property name="checks" value="ParameterNumber"/>
+        <property name="files" value="[\\/]src[\\/](test|smoke-test)[\\/]"/>
+    </module>
+    <module name="BeforeExecutionExclusionFileFilter">
+        <property name="fileNamePattern" value=".*[\\/]target[\\/].*"/>
+    </module>
+    <module name="TreeWalker">
+        <module name="MissingJavadocType">
+            <property name="scope" value="protected"/>
+        </module>
+        <module name="MissingJavadocMethod">
+            <property name="scope" value="protected"/>
+            <property name="allowedAnnotations" value="Override"/>
+            <!-- false: Checkstyle takes any get...() with one return for a getter, also one that calls SAP or another remote system, so every such method carries Javadoc -->
+            <property name="allowMissingPropertyJavadoc" value="false"/>
+        </module>
+        <module name="UnusedImports"/>
+        <module name="RedundantImport"/>
+        <module name="AvoidStarImport"/>
+        <!-- StringBuffer only: the property replaces the default list of collection classes -->
+        <module name="IllegalType">
+            <property name="illegalClassNames" value="StringBuffer, java.lang.StringBuffer"/>
+        </module>
+        <module name="IllegalInstantiation">
+            <property name="classes" value="java.lang.StringBuffer"/>
+        </module>
+        <module name="NeedBraces"/>
+        <module name="HideUtilityClassConstructor"/>
+        <!-- At most five parameters per method and constructor; an overriding method keeps its contract -->
+        <module name="ParameterNumber">
+            <property name="max" value="5"/>
+            <property name="ignoreOverriddenMethods" value="true"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
+        </module>
+        <!-- Makes @SuppressWarnings("checkstyle:<rule>") visible to SuppressWarningsFilter -->
+        <module name="SuppressWarningsHolder"/>
+    </module>
+</module>

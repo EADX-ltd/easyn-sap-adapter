@@ -1,0 +1,33 @@
+# Build output of every module
+target/
+
+# IntelliJ IDEA
+.idea
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Python caches of the scripts under tools/
+__pycache__/
+*.pyc
+
+# SAP JCo RFC trace and log files and the application's file-logging profile
+dev_jco_rfc.*
+/logs/
+/bol-app/logs/
+
+# SAP JCo native library, provisioned by hand (README, SAP JCo)
+/bol-app/odp/libsapjco3.so
+/bol-app/odp/libsapjco3.dylib
+
+# Runtime directory of bol-app; source packages named csv are not ignored
+/bol-app/csv/
+
+# Credentials
+*.env

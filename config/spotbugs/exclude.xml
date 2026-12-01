@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs exclude filter of the gate (root ./mvnw test, execution spotbugs-gate at process-test-classes).
+  Effort Max, threshold Low, main and test classes of every module; any finding not matched here fails the build.
+  Left out: the sample table's Avro class and MapStruct output; and the
+  patterns the static-analysis review counted as noise for this code base.
+-->
+<FindBugsFilter
+        xmlns="https://github.com/spotbugs/filter/3.0.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/3.1.0/spotbugs/etc/findbugsfilter.xsd">
+
+    <!-- the sample table's Avro class (bol-adapter src/main/avro); this class only, so the hand-written sample
+         package stays analysed -->
+    <Match>
+        <Class name="~com\.eadx\.bol\.odptokafka\.adapter\.sample\.CSALESORGANIZATIONDEX(\$.+)?"/>
+    </Match>
+    <!-- MapStruct output -->
+    <Match>
+        <Class name="~.*MapperImpl"/>
+    </Match>
+
+    <!-- Noise: Spring beans and Lombok DTOs hold injected collaborators and collections by design. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,MS_EXPOSE_REP"/>
+    </Match>
+    <!-- Noise: no finalizer-attack surface in a service; constructors validate on purpose. -->
+    <Match>
+        <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+    </Match>
+    <!-- Noise: fields written by Spring injection or Lombok, never by a constructor SpotBugs sees. -->
+    <Match>
+        <Bug pattern="UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR,UWF_NULL_FIELD,UWF_UNWRITTEN_FIELD,UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD"/>
+    </Match>
+    <!-- Noise: eagerly initialised singletons whose non-private constructor serves the tests. -->
+    <Match>
+        <Bug pattern="SING_SINGLETON_GETTER_NOT_SYNCHRONIZED,SING_SINGLETON_HAS_NONPRIVATE_CONSTRUCTOR,SING_SINGLETON_IMPLEMENTS_CLONE_METHOD,SING_SINGLETON_IMPLEMENTS_CLONEABLE,SING_SINGLETON_IMPLEMENTS_SERIALIZABLE,SING_SINGLETON_INDIRECTLY_IMPLEMENTS_CLONEABLE"/>
+    </Match>
+    <!-- Noise: offer on an unbounded ConcurrentLinkedQueue/Deque cannot fail. -->
+    <Match>
+        <Bug pattern="RV_RETURN_VALUE_IGNORED_BAD_PRACTICE"/>
+    </Match>
+    <!-- Noise: SQL text blocks carry \n on purpose. -->
+    <Match>
+        <Bug pattern="VA_FORMAT_STRING_USES_NEWLINE"/>
+    </Match>
+    <!-- Noise: a null array return that callers test for. -->
+    <Match>
+        <Bug code="PZLA"/>
+    </Match>
+    <!-- Noise: a catch of Exception at a boundary that logs and continues. -->
+    <Match>
+        <Bug pattern="REC_CATCH_EXCEPTION"/>
+    </Match>
+    <!-- Noise in tests (bol-app's package app.replay exists only in its src/test/java): a null on some path fails the
+         run with an NPE, which is the report wanted. -->
+    <Match>
+        <Or>
+            <Class name="~.*Test(\$.*)?"/>
+            <Package name="~com\.eadx\.bol\.odptokafka\.app\.replay(\..+)?"/>
+        </Or>
+        <Bug pattern="NP_NULL_ON_SOME_PATH,NP_NULL_ON_SOME_PATH_EXCEPTION,NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE,NP_NULL_ON_SOME_PATH_MIGHT_BE_INFEASIBLE"/>
+    </Match>
+    <!-- Noise in tests: anonymous inner classes of test fixtures. -->
+    <Match>
+        <Class name="~.*Test(\$.*)?"/>
+        <Bug pattern="SIC_INNER_SHOULD_BE_STATIC_ANON"/>
+    </Match>
+
+    <!-- Residual sites: findings in hand-written code that are behaviour by design, one Match per class and pattern. -->
+    <!-- The SAP flag is tri-state: blank text deserializes to null, as the Javadoc of deserialize states. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.common.json.BooleanJsonDeserializer"/>
+        <Bug pattern="NP_BOOLEAN_RETURN_NULL"/>
+    </Match>
+    <!-- The test row is a plain fixture: Jackson writes its field by reflection, and the test asserts on the failure. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.common.json.SapFlagTargetTypeTest$MarkRow"/>
+        <Bug pattern="UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD"/>
+    </Match>
+    <!-- The test calls the guarded proxy for the exception the aspect throws; the return value is not the point. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.common.retry.aspect.BolRetryAspectTest$Flaky"/>
+        <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/>
+    </Match>
+    <!-- The test payload is a plain fixture; its field is set so the sent record carries a value, and nothing reads it back. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.adapter.kafka.producer.base.BaseKafkaProducerErrorTest$Payload"/>
+        <Bug pattern="URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD"/>
+    </Match>
+    <!-- The test payload is a plain fixture; its field is set so the sent record carries a value, and nothing reads it back. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.adapter.kafka.producer.base.BaseKafkaProducerMetricsTest$Payload"/>
+        <Bug pattern="URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD"/>
+    </Match>
+    <!-- A named null load id makes the case the test sends readable. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.adapter.kafka.producer.base.BaseKafkaProducerSendTest"/>
+        <Bug pattern="NP_LOAD_OF_KNOWN_NULL_VALUE"/>
+    </Match>
+    <!-- The test stub exposes what it was sent so the test can assert on it. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.app.replay.CollectingKafkaTemplate"/>
+        <Bug pattern="PA_PUBLIC_MUTABLE_OBJECT_ATTRIBUTE"/>
+    </Match>
+    <!-- The replay stub exposes the requests it was asked so the test can assert on them. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.app.replay.ReplayOdpDataProvider"/>
+        <Bug pattern="PA_PUBLIC_MUTABLE_OBJECT_ATTRIBUTE"/>
+    </Match>
+    <!-- A bounded latch wait inside a test stub; the test asserts the outcome, not whether the wait timed out. -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.app.controller.FullLoadExecutorLifecycleTest"/>
+        <Bug pattern="RV_RETURN_VALUE_IGNORED"/>
+    </Match>
+    <!-- OdpProperties.Connection is a record and not Serializable -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.adapter.odp.impl.OdpProperties$Connection"/>
+        <Field name="openWait"/>
+        <Bug pattern="SE_BAD_FIELD"/>
+    </Match>
+    <!-- OdpServicePipeline is a record and not Serializable -->
+    <Match>
+        <Class name="com.eadx.bol.odptokafka.adapter.service.base.OdpServicePipeline"/>
+        <Or>
+            <Field name="odpDataProvider"/>
+            <Field name="mapper"/>
+            <Field name="producer"/>
+        </Or>
+        <Bug pattern="SE_BAD_FIELD"/>
+    </Match>
+</FindBugsFilter>

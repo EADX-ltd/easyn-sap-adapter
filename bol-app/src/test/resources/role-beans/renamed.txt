@@ -1,0 +1,46 @@
+# Bean names that moved since the role lists web.txt, s4.txt and s4-idle.txt beside this file were captured.
+# RoleBeanNamesTest applies each rename to the captured list before it compares it with the started context;
+# any other name change fails the test.
+# Format, one rename per line: <old bean name> -> <new bean name> | <reason>
+# Rule line: * -> <package>.** | <reason> maps a captured name to the started bean named by the fully qualified name
+# of a class under <package> whose decapitalised short name is the captured name (an imported class instead of a
+# scanned one); exactly one such bean must exist, otherwise the captured name stays as it is.
+# Added line: + -> <bean name> | <reason> names a bean (a configuration class, a component or an auto-configured bean) added since the capture.
+# Added line of one role: + <role> -> <bean name> | <reason> names a bean added since the capture that only that role holds.
+# Lines starting with # and empty lines are ignored.
+basicAuthEntryPoint -> com.eadx.bol.odptokafka.common.security.basic.BasicAuthEntryPoint | imported by BasicAuthRestConfig; Spring names an imported class by its fully qualified name
+basicWebSecurityConfigurerAdapter -> com.eadx.bol.odptokafka.common.security.basic.BasicWebSecurityConfigurerAdapter | imported by BasicAuthRestConfig; Spring names an imported class by its fully qualified name
+csrfMarkerOpenApiConfig -> com.eadx.bol.odptokafka.common.security.basic.CsrfMarkerOpenApiConfig | imported by BasicAuthRestConfig; Spring names an imported class by its fully qualified name
+swaggerConfig -> com.eadx.bol.odptokafka.common.security.basic.SwaggerConfig | imported by BasicAuthRestConfig; Spring names an imported class by its fully qualified name
+csvProcessorImpl -> csvProcessor | CsvProcessorImpl folded into CsvProcessor
+* -> com.eadx.bol.odptokafka.adapter.** | imported by BolGenerated; Spring names an imported class by its fully qualified name
++ -> sap.retry-com.eadx.bol.odptokafka.adapter.retry.SapRetryProperties | settings record of sap.retry.* enabled by SapRetryPolicyImpl and SapBackoffPolicyImpl; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> kafkaSettingsGuard | start-up check of the Kafka settings added (a missing KAFKA_BOOTSTRAP_SERVERS or SCHEMA_REGISTRY_URL fails start-up in every role)
++ -> delta.scheduler-com.eadx.bol.odptokafka.app.config.DeltaSchedulerProperties | settings record of delta.scheduler.* enabled by SchedulingConfiguration; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> application.basic.auth-com.eadx.bol.odptokafka.common.security.basic.BasicAuthProperties | settings record of application.basic.auth.* enabled by BasicWebSecurityConfigurerAdapter; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> jco.client-com.eadx.bol.odptokafka.adapter.odp.impl.JcoClientProperties | settings record of jco.client.* enabled by BolGenerated, ODPDataProviderImpl, JcoLogonConfiguration and AbstractOdpService; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> odp-com.eadx.bol.odptokafka.adapter.odp.impl.OdpProperties | settings record of odp.* enabled by BolGenerated, ODPDataProviderImpl and AbstractOdpService; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> application.cors-com.eadx.bol.odptokafka.common.security.basic.CorsProperties | settings record of application.cors.* enabled by BasicWebSecurityConfigurerAdapter; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> csv.file.batch-com.eadx.bol.odptokafka.adapter.service.base.CsvBatchProperties | settings record of csv.file.batch.* enabled by BolGenerated, AbstractOdpService and ODPController; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> kafka.producer.batch-com.eadx.bol.odptokafka.adapter.service.base.ProducerBatchProperties | settings record of kafka.producer.batch.* enabled by BolGenerated and AbstractOdpService; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> sap-com.eadx.bol.odptokafka.adapter.service.base.SapProperties | settings record of sap.package-size-bytes enabled by BolGenerated and AbstractOdpService; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> schedulers-com.eadx.bol.odptokafka.adapter.tasks.SchedulersProperties | settings record of schedulers.enabled enabled by SlotScheduledTask; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> s4-com.eadx.bol.odptokafka.adapter.tasks.slot.S4Properties | settings record of s4.* enabled by EnvConfig and S4SlotTaskFactory; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ s4 -> application.scheduler.s4-com.eadx.bol.odptokafka.adapter.tasks.slot.ApplicationSchedulerS4Properties | settings record of application.scheduler.s4.* enabled by S4SlotTaskFactory, which the s4 and idle s4 roles start; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ s4-idle -> application.scheduler.s4-com.eadx.bol.odptokafka.adapter.tasks.slot.ApplicationSchedulerS4Properties | settings record of application.scheduler.s4.* enabled by S4SlotTaskFactory, which the s4 and idle s4 roles start; Spring names a configuration-properties bean <prefix>-<fully qualified name>
++ -> defaultValidator | spring-boot-starter-validation on the classpath (Bean Validation enforces controller parameter constraints)
++ -> methodValidationPostProcessor | spring-boot-starter-validation on the classpath (Bean Validation enforces controller parameter constraints)
++ -> org.springframework.boot.autoconfigure.validation.ValidationAutoConfiguration | spring-boot-starter-validation on the classpath (Bean Validation enforces controller parameter constraints)
++ -> operationController | operations resource split out of OdpController
++ -> sapMetadataController | views group split out of OdpController
++ -> fullLoadController | loads group split out of OdpController
++ -> recordController | loads group split out of OdpController
++ -> csvController | loads group split out of OdpController
++ -> problemResponseOpenApiConfig | configuration class that completes the OpenAPI document with the 406 response and the ProblemDetail body of every failure response
++ -> problemResponseCustomizer | the GlobalOpenApiCustomizer bean of ProblemResponseOpenApiConfig
+ODPConnectorImpl -> com.eadx.bol.odptokafka.adapter.odp.impl.OdpConnectorImpl | class renamed to OdpConnectorImpl (acronyms as words); imported by BolGenerated, so Spring names it by its fully qualified name
+ODPViewXsdImpl -> com.eadx.bol.odptokafka.adapter.odp.impl.OdpViewXsdImpl | class renamed to OdpViewXsdImpl (acronyms as words); imported by BolGenerated, so Spring names it by its fully qualified name
+ODPController -> sapViewController | the ODP controller is split by resource; its views group is the web role's SapViewController
+ODPMaintenanceController -> maintenanceController | the maintenance reset joins the delta resets in MaintenanceController
++ s4 -> com.eadx.bol.odptokafka.adapter.tasks.base.DeltaSchedulerTasks | one generic delta scheduler registers the task of every S/4 table
++ s4-idle -> com.eadx.bol.odptokafka.adapter.tasks.base.DeltaSchedulerTasks | one generic delta scheduler registers the task of every S/4 table

@@ -1,0 +1,3 @@
+*
+!target/bol-app-*.jar
+!odp/libsapjco3.so

@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.12</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <groupId>com.eadx.bol</groupId>
+    <artifactId>bol-parent</artifactId>
+    <version>1.0.1</version>
+    <packaging>pom</packaging>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0, with Commons Clause License Condition v1.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+            <comments>The Commons Clause withholds the right to Sell the Software; the LICENSE file holds the full text.</comments>
+        </license>
+    </licenses>
+    <modules>
+        <module>bol-common</module>
+        <module>bol-adapter</module>
+        <module>bol-app</module>
+        <module>bol-coverage</module>
+    </modules>
+
+    <properties>
+        <!-- Directory of the static-analysis rule files (PMD, Checkstyle, SpotBugs) -->
+        <bol.config.dir>${maven.multiModuleProjectDirectory}/config</bol.config.dir>
+        <!-- General -->
+        <java.version>17</java.version>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Reproducible builds: fixed entry timestamp in every jar (also read by Boot's repackage) -->
+        <project.build.outputTimestamp>2026-11-24T00:00:00Z</project.build.outputTimestamp>
+        <project.resources.encoding>UTF-8</project.resources.encoding>
+
+        <!-- Spring -->
+        <!-- The parent's version, for the spring-boot-configuration-processor entry of annotationProcessorPaths (maven-compiler-plugin 3.11.0 reads no dependency management there); moves with the parent -->
+        <spring-boot.version>3.2.12</spring-boot.version>
+        <!-- Boot override (Boot 3.2.12 has 6.1.15): newest 6.1 patch -->
+        <spring-framework.version>6.1.21</spring-framework.version>
+        <!-- Boot override (Boot 3.2.12 has 10.1.33): newest 10.1 patch -->
+        <tomcat.version>10.1.62</tomcat.version>
+        <springdoc-openapi-starter-webmvc-ui.version>2.2.0</springdoc-openapi-starter-webmvc-ui.version>
+        <!-- OpenAPI model classes bol-common builds on and the annotations bol-app's controllers use; the swagger-core version springdoc 2.2.0 brings -->
+        <swagger-core-jakarta.version>2.2.15</swagger-core-jakarta.version>
+
+        <!-- Kafka -->
+        <confluent.version>7.6.15</confluent.version>
+        <avro.version>1.11.5</avro.version>
+
+
+        <!-- Libs -->
+        <mapstruct.version>1.5.5.Final</mapstruct.version>
+        <!-- Boot override (Boot 3.2.12 has 1.18.36): Lombok is a compile-time annotation processor, kept at the newest 1.18 patch this build is verified with -->
+        <lombok.version>1.18.48</lombok.version>
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <!-- raised from 2.14.0 to 2.16.1, the upper bound commons-compress 1.26.2 (via avro) asks for -->
+        <commons-io.version>2.16.1</commons-io.version>
+        <!-- raised from 1.26.1 (via the Confluent serializers, nearest wins) to 1.26.2, the upper bound avro 1.11.5 asks for -->
+        <commons-compress.version>1.26.2</commons-compress.version>
+        <!-- Boot override (Boot 3.2.12 has 3.13.0): raised to 3.14.0, the upper bound commons-compress 1.26.2 asks for -->
+        <commons-lang3.version>3.14.0</commons-lang3.version>
+        <!-- Boot override (Boot 3.2.12 has 1.16.1): raised to 1.17.0, the upper bound commons-compress 1.26.2 asks for -->
+        <commons-codec.version>1.17.0</commons-codec.version>
+        <com.sap.conn.jco.sapjco3.version>3.1.7</com.sap.conn.jco.sapjco3.version>
+        <commons-collections4.version>4.4</commons-collections4.version>
+        <bcpkix-fips.version>1.0.13</bcpkix-fips.version>
+        <bc-fips.version>1.0.2.7</bc-fips.version>
+        <blake3jni.version>0.2.2</blake3jni.version>
+        <!-- javax.annotation nullness annotations; the version resolved transitively before it was declared -->
+        <jsr305.version>3.0.2</jsr305.version>
+
+
+        <!-- Plugins -->
+        <jaxb2-maven-plugin.version>3.1.0</jaxb2-maven-plugin.version>
+        <avro-maven-plugin.version>${avro.version}</avro-maven-plugin.version>
+        <maven-checkstyle-plugin.version>3.3.0</maven-checkstyle-plugin.version>
+        <!-- PMD of the gate (PMD 7.17.0) -->
+        <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
+        <spotbugs.version>4.8.4</spotbugs.version>
+        <spotbugs-maven-plugin.version>4.8.3.1</spotbugs-maven-plugin.version>
+        <jacoco.version>0.8.12</jacoco.version>
+        <exec-maven-plugin.version>3.5.1</exec-maven-plugin.version>
+        <!-- Writes the third-party licence report of the bol-app jar (goal add-third-party, declared in bol-app/pom.xml) -->
+        <license-maven-plugin.version>2.10.0</license-maven-plugin.version>
+
+        <!-- Tests -->
+        <!-- Test-failure exception types bol-app's tests use; the version resolved transitively before it was declared -->
+        <opentest4j.version>1.3.0</opentest4j.version>
+        <!-- Boot override (Boot 3.2.12 has 1.19.8): the Docker-backed tests are built and run on 1.20.6, the newest 1.20 patch -->
+        <testcontainers.version>1.20.6</testcontainers.version>
+        <!-- Empty default for @{argLine} in the surefire configurations: jacoco's prepare-agent fills it in the lifecycle; surefire:test run alone gets no agent -->
+        <argLine></argLine>
+        <!-- false: the enforcer execution own-artifacts-only checks this module -->
+        <bol.own-artifacts.skip>false</bol.own-artifacts.skip>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.confluent</groupId>
+                <artifactId>kafka-avro-serializer</artifactId>
+                <version>${confluent.version}</version>
+            </dependency>
+            <!--
+                One copy of each class in BOOT-INF/lib. swagger-annotations 2.1.x is left out because springdoc
+                brings the same io.swagger.v3.oas.annotations classes as swagger-annotations-jakarta.
+            -->
+            <dependency>
+                <groupId>io.confluent</groupId>
+                <artifactId>kafka-schema-registry-client</artifactId>
+                <version>${confluent.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>io.swagger.core.v3</groupId>
+                        <artifactId>swagger-annotations</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sap.conn.jco</groupId>
+                <artifactId>com.sap.conn.jco.sapjco3</artifactId>
+                <version>${com.sap.conn.jco.sapjco3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${commons-compress.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc-openapi-starter-webmvc-ui.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+                <version>${springdoc-openapi-starter-webmvc-ui.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-common</artifactId>
+                <version>${springdoc-openapi-starter-webmvc-ui.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-models-jakarta</artifactId>
+                <version>${swagger-core-jakarta.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>${swagger-core-jakarta.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.code.findbugs</groupId>
+                <artifactId>jsr305</artifactId>
+                <version>${jsr305.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.avro</groupId>
+                <artifactId>avro</artifactId>
+                <version>${avro.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.lktk</groupId>
+                <artifactId>blake3jni</artifactId>
+                <version>${blake3jni.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.slf4j</groupId>
+                        <artifactId>slf4j-nop</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <!-- DB -->
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${commons-collections4.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcpkix-fips</artifactId>
+                <version>${bcpkix-fips.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bc-fips</artifactId>
+                <version>${bc-fips.version}</version>
+            </dependency>
+            <!--TEST-->
+            <dependency>
+                <groupId>org.opentest4j</groupId>
+                <artifactId>opentest4j</artifactId>
+                <version>${opentest4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>kafka</artifactId>
+                <version>${testcontainers.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers</artifactId>
+                <version>${testcontainers.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+
+    <build>
+        <!-- Only .properties files are filtered (@...@ tokens); every other main resource is copied byte for byte. -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>**/*.properties</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>**/*.properties</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- Checks at validate, in every module: JDK 17 or newer, Maven 3.9 or newer, and that no
+                 dependency resolves below the version another dependency on the tree asks for.
+                 Version from the Spring Boot parent's pluginManagement. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[17,)</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                                <requireUpperBoundDeps>
+                                    <excludes>
+                                        <!-- The Confluent 7.6 artifacts ask for kafka-clients 7.6.x-ccs, Confluent's own
+                                             build line; the Kafka client stays on the one Spring Boot manages -->
+                                        <exclude>org.apache.kafka:kafka-clients</exclude>
+                                        <!-- The Confluent 7.6.15 serializers ask for Jackson 2.18; raising moves every
+                                             Jackson module off the 2.15 line Spring Boot 3.2 manages, so Jackson moves
+                                             with the Boot parent -->
+                                        <exclude>com.fasterxml.jackson.core:jackson-databind</exclude>
+                                        <exclude>com.fasterxml.jackson.dataformat:jackson-dataformat-csv</exclude>
+                                    </excludes>
+                                </requireUpperBoundDeps>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <!-- The modules depend on no com.eadx.bol artifact other than bol-parent, bol-common, bol-adapter
+                         and bol-app: any other one, in any scope and through any path, fails at validate.
+                         bol.own-artifacts.skip turns the check off. -->
+                    <execution>
+                        <id>own-artifacts-only</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${bol.own-artifacts.skip}</skip>
+                            <rules>
+                                <bannedDependencies>
+                                    <searchTransitive>true</searchTransitive>
+                                    <excludes>
+                                        <exclude>com.eadx.bol:*</exclude>
+                                    </excludes>
+                                    <includes>
+                                        <include>com.eadx.bol:bol-parent</include>
+                                        <include>com.eadx.bol:bol-common</include>
+                                        <include>com.eadx.bol:bol-adapter</include>
+                                        <include>com.eadx.bol:bol-app</include>
+                                    </includes>
+                                    <message>A module depends on a com.eadx.bol artifact other than bol-parent, bol-common, bol-adapter and bol-app</message>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <!-- javac lint of the gate: every lint category but processing (annotation-processor notes such as
+                     the Filer's) and try (it flags every try (var ignored = ...) whose resource is held only for its
+                     scope, the idiom of the load gates and the context tests; a noise rule of the static analysis),
+                     and a warning fails the compile. bol-adapter keeps its generated sources out of it (execution
+                     lint-main there). -->
+                <configuration>
+                    <showWarnings>true</showWarnings>
+                    <failOnWarning>true</failOnWarning>
+                    <compilerArgs>
+                        <arg>-Xlint:all,-processing,-try</arg>
+                    </compilerArgs>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <dependency>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </dependency>
+                        <path>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-configuration-processor</artifactId>
+                            <version>${spring-boot.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>com.eadx.*</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- PMD of the gate (config/pmd/ruleset.xml): hand-written main and test sources only, after
+                     test-compile so type resolution has the compiled classes; a hit fails the build. Source roots are
+                     set explicitly (never project.compileSourceRoots, which in bol-adapter holds the generated
+                     sources). The configuration sits at plugin level because check forks the pmd goal. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>${maven-pmd-plugin.version}</version>
+                <configuration>
+                    <rulesets>
+                        <ruleset>${bol.config.dir}/pmd/ruleset.xml</ruleset>
+                    </rulesets>
+                    <includeTests>true</includeTests>
+                    <targetJdk>17</targetJdk>
+                    <linkXRef>false</linkXRef>
+                    <printFailingErrors>true</printFailingErrors>
+                    <compileSourceRoots>
+                        <compileSourceRoot>${project.build.sourceDirectory}</compileSourceRoot>
+                    </compileSourceRoots>
+                    <testSourceRoots>
+                        <testSourceRoot>${project.build.testSourceDirectory}</testSourceRoot>
+                    </testSourceRoots>
+                    <excludeRoots>
+                        <excludeRoot>${project.build.directory}</excludeRoot>
+                    </excludeRoots>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>pmd-gate</id>
+                        <phase>process-test-classes</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- Checkstyle of the gate (config/checkstyle/javadoc.xml), after PMD at the same phase: hand-written
+                     main and test sources only, a hit fails the build. Source directories are set explicitly (never
+                     project.compileSourceRoots, which in bol-adapter holds the generated sources); the rule file's
+                     filters keep target/ out. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>${maven-checkstyle-plugin.version}</version>
+                <configuration>
+                    <configLocation>${bol.config.dir}/checkstyle/javadoc.xml</configLocation>
+                    <includeTestSourceDirectory>true</includeTestSourceDirectory>
+                    <sourceDirectories>
+                        <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
+                    </sourceDirectories>
+                    <testSourceDirectories>
+                        <testSourceDirectory>${project.build.testSourceDirectory}</testSourceDirectory>
+                    </testSourceDirectories>
+                    <consoleOutput>true</consoleOutput>
+                    <failOnViolation>true</failOnViolation>
+                    <violationSeverity>warning</violationSeverity>
+                    <linkXRef>false</linkXRef>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>checkstyle-gate</id>
+                        <phase>process-test-classes</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- SpotBugs of the gate, after Checkstyle at the same phase: main and test classes, a finding fails
+                     the build. config/spotbugs/exclude.xml keeps generated classes and the noise
+                     patterns of the static-analysis review out. -->
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>${spotbugs-maven-plugin.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>com.github.spotbugs</groupId>
+                        <artifactId>spotbugs</artifactId>
+                        <version>${spotbugs.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <includeTests>true</includeTests>
+                    <maxHeap>4096</maxHeap> <!-- the forked analysis of bol-adapter runs out of heap at the default -->
+                    <!-- Plugin level: check forks the spotbugs goal, which reads plugin-level configuration only. -->
+                    <excludeFilterFile>${bol.config.dir}/spotbugs/exclude.xml</excludeFilterFile>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>spotbugs-gate</id>
+                        <phase>process-test-classes</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <!-- Execution level on purpose: a profile that sets plugin-level failOnError=false would
+                             override a plugin-level value of the gate whenever the profile is active. -->
+                        <configuration>
+                            <failOnError>true</failOnError>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+                        <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+                    </statelessTestsetReporter>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- skip-gates-with-maven-test-skip: -Dmaven.test.skip=true compiles no test classes, and the SpotBugs and PMD
+             gates analyse test code (includeTests), so they are skipped with it, like bol-coverage's coverage gate.
+             -DskipTests still compiles the tests and keeps both gates. -->
+        <profile>
+            <id>skip-gates-with-maven-test-skip</id>
+            <activation>
+                <property>
+                    <name>maven.test.skip</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+                <spotbugs.skip>true</spotbugs.skip>
+                <pmd.skip>true</pmd.skip>
+            </properties>
+        </profile>
+    </profiles>
+
+    <repositories>
+        <repository>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
+        <repository>
+            <id>confluent</id>
+            <url>https://packages.confluent.io/maven/</url>
+        </repository>
+    </repositories>
+</project>

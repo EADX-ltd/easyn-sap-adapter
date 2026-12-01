@@ -1,0 +1,48 @@
+# Checklist ids the coverage gate requires a test for.
+# Ids only: the test that carries an id states the behaviour in its display name.
+# One id per line; "#" starts a comment. A test carries its id at the start of its @DisplayName.
+# An id found in the surefire reports of the default build is listed bare.
+# "<id> opt-in <dir>": the test runs only in an opt-in profile; the id is found when a .java file under <dir>
+# (relative to the reactor root) contains @DisplayName("<id>.
+# Gaps in the numbering are ids not in use.
+
+L1-01
+L1-02
+L1-04
+L1-05
+L1-06
+L1-07
+L1-08
+L1-12
+L1-13
+L1-16
+L1-18
+L2-03
+L3-01
+L3-02
+L3-03
+L3-04
+L3-05
+L3-06
+L3-07
+L3-08
+L3-09
+L3-10
+L3-11
+L3-12
+L3-13
+L3-14
+L3-16
+L3-17
+L3-18
+L4-01
+L4-02
+L5-01
+L5-02
+L5-03
+L5-04
+L5-05
+L5-06
+L5-07
+L5-12
+L7-02 opt-in bol-app/src/smoke-test

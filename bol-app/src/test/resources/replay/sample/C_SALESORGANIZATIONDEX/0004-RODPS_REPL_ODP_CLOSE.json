@@ -1,0 +1,171 @@
+{
+  "seq": 4,
+  "function": "RODPS_REPL_ODP_CLOSE",
+  "millis": 0,
+  "error": null,
+  "import": {
+    "meta": [
+      {
+        "name": "I_DONT_STOP_REALTIME",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "I_POINTER",
+        "type": "BCD",
+        "length": 12,
+        "byteLength": 12,
+        "unicodeByteLength": 12,
+        "decimals": 9
+      },
+      {
+        "name": "I_SUBSCRIBER_FAILED",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      }
+    ],
+    "values": [
+      "",
+      "20261130000000.000000001",
+      ""
+    ]
+  },
+  "export": null,
+  "changing": null,
+  "tables": {
+    "meta": [
+      {
+        "name": "ET_RETURN",
+        "type": "TABLE",
+        "length": 0,
+        "byteLength": 548,
+        "unicodeByteLength": 1088,
+        "decimals": 0,
+        "recordTypeName": "BAPIRETTAB",
+        "fields": [
+          {
+            "name": "TYPE",
+            "type": "CHAR",
+            "length": 1,
+            "byteLength": 1,
+            "unicodeByteLength": 2,
+            "decimals": 0
+          },
+          {
+            "name": "ID",
+            "type": "CHAR",
+            "length": 20,
+            "byteLength": 20,
+            "unicodeByteLength": 40,
+            "decimals": 0
+          },
+          {
+            "name": "NUMBER",
+            "type": "NUM",
+            "length": 3,
+            "byteLength": 3,
+            "unicodeByteLength": 6,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE",
+            "type": "CHAR",
+            "length": 220,
+            "byteLength": 220,
+            "unicodeByteLength": 440,
+            "decimals": 0
+          },
+          {
+            "name": "LOG_NO",
+            "type": "CHAR",
+            "length": 20,
+            "byteLength": 20,
+            "unicodeByteLength": 40,
+            "decimals": 0
+          },
+          {
+            "name": "LOG_MSG_NO",
+            "type": "NUM",
+            "length": 6,
+            "byteLength": 6,
+            "unicodeByteLength": 12,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V1",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V2",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V3",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V4",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "PARAMETER",
+            "type": "CHAR",
+            "length": 32,
+            "byteLength": 32,
+            "unicodeByteLength": 64,
+            "decimals": 0
+          },
+          {
+            "name": "ROW",
+            "type": "INT",
+            "length": 4,
+            "byteLength": 4,
+            "unicodeByteLength": 4,
+            "decimals": 0
+          },
+          {
+            "name": "FIELD",
+            "type": "CHAR",
+            "length": 30,
+            "byteLength": 30,
+            "unicodeByteLength": 60,
+            "decimals": 0
+          },
+          {
+            "name": "SYSTEM",
+            "type": "CHAR",
+            "length": 10,
+            "byteLength": 10,
+            "unicodeByteLength": 20,
+            "decimals": 0
+          }
+        ]
+      }
+    ],
+    "values": [
+      []
+    ]
+  }
+}

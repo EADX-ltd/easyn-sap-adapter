@@ -1,0 +1,356 @@
+{
+  "seq": 2,
+  "function": "RODPS_REPL_ODP_OPEN",
+  "millis": 0,
+  "error": null,
+  "import": {
+    "meta": [
+      {
+        "name": "I_CONTEXT",
+        "type": "CHAR",
+        "length": 20,
+        "byteLength": 20,
+        "unicodeByteLength": 40,
+        "decimals": 0
+      },
+      {
+        "name": "I_DELTA_EXTENSION_NO_DATA",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "I_EXPLICIT_CLOSE",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "I_EXTRACTION_MODE",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "I_HIER_FLATTENING",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "I_MAXPACKAGESIZE",
+        "type": "INT",
+        "length": 4,
+        "byteLength": 4,
+        "unicodeByteLength": 4,
+        "decimals": 0
+      },
+      {
+        "name": "I_ODPNAME",
+        "type": "CHAR",
+        "length": 30,
+        "byteLength": 30,
+        "unicodeByteLength": 60,
+        "decimals": 0
+      },
+      {
+        "name": "I_REALTIME",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "I_RECOVERY_POINTER",
+        "type": "BCD",
+        "length": 12,
+        "byteLength": 12,
+        "unicodeByteLength": 12,
+        "decimals": 9
+      },
+      {
+        "name": "I_SUBSCRIBER_NAME",
+        "type": "CHAR",
+        "length": 32,
+        "byteLength": 32,
+        "unicodeByteLength": 64,
+        "decimals": 0
+      },
+      {
+        "name": "I_SUBSCRIBER_PROCESS",
+        "type": "CHAR",
+        "length": 64,
+        "byteLength": 64,
+        "unicodeByteLength": 128,
+        "decimals": 0
+      },
+      {
+        "name": "I_SUBSCRIBER_RUN",
+        "type": "CHAR",
+        "length": 64,
+        "byteLength": 64,
+        "unicodeByteLength": 128,
+        "decimals": 0
+      },
+      {
+        "name": "I_SUBSCRIBER_TYPE",
+        "type": "CHAR",
+        "length": 16,
+        "byteLength": 16,
+        "unicodeByteLength": 32,
+        "decimals": 0
+      }
+    ],
+    "values": [
+      "ABAP_CDS",
+      "",
+      "",
+      "D",
+      "",
+      "1000000",
+      "C_SALESORGANIZATIONDEX",
+      "",
+      "0.000000000",
+      "C_SALESORGANIZATIONDEX_NAME",
+      "C_SALESORGANIZATIONDEX_PROCESS",
+      "",
+      "LOCAL_SYSTEM"
+    ]
+  },
+  "export": {
+    "meta": [
+      {
+        "name": "E_DELTA_EXTENSION",
+        "type": "CHAR",
+        "length": 1,
+        "byteLength": 1,
+        "unicodeByteLength": 2,
+        "decimals": 0
+      },
+      {
+        "name": "E_POINTER",
+        "type": "BCD",
+        "length": 12,
+        "byteLength": 12,
+        "unicodeByteLength": 12,
+        "decimals": 9
+      }
+    ],
+    "values": [
+      "X",
+      "20261130000000.000000001"
+    ]
+  },
+  "changing": null,
+  "tables": {
+    "meta": [
+      {
+        "name": "ET_RETURN",
+        "type": "TABLE",
+        "length": 0,
+        "byteLength": 548,
+        "unicodeByteLength": 1088,
+        "decimals": 0,
+        "recordTypeName": "BAPIRETTAB",
+        "fields": [
+          {
+            "name": "TYPE",
+            "type": "CHAR",
+            "length": 1,
+            "byteLength": 1,
+            "unicodeByteLength": 2,
+            "decimals": 0
+          },
+          {
+            "name": "ID",
+            "type": "CHAR",
+            "length": 20,
+            "byteLength": 20,
+            "unicodeByteLength": 40,
+            "decimals": 0
+          },
+          {
+            "name": "NUMBER",
+            "type": "NUM",
+            "length": 3,
+            "byteLength": 3,
+            "unicodeByteLength": 6,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE",
+            "type": "CHAR",
+            "length": 220,
+            "byteLength": 220,
+            "unicodeByteLength": 440,
+            "decimals": 0
+          },
+          {
+            "name": "LOG_NO",
+            "type": "CHAR",
+            "length": 20,
+            "byteLength": 20,
+            "unicodeByteLength": 40,
+            "decimals": 0
+          },
+          {
+            "name": "LOG_MSG_NO",
+            "type": "NUM",
+            "length": 6,
+            "byteLength": 6,
+            "unicodeByteLength": 12,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V1",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V2",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V3",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "MESSAGE_V4",
+            "type": "CHAR",
+            "length": 50,
+            "byteLength": 50,
+            "unicodeByteLength": 100,
+            "decimals": 0
+          },
+          {
+            "name": "PARAMETER",
+            "type": "CHAR",
+            "length": 32,
+            "byteLength": 32,
+            "unicodeByteLength": 64,
+            "decimals": 0
+          },
+          {
+            "name": "ROW",
+            "type": "INT",
+            "length": 4,
+            "byteLength": 4,
+            "unicodeByteLength": 4,
+            "decimals": 0
+          },
+          {
+            "name": "FIELD",
+            "type": "CHAR",
+            "length": 30,
+            "byteLength": 30,
+            "unicodeByteLength": 60,
+            "decimals": 0
+          },
+          {
+            "name": "SYSTEM",
+            "type": "CHAR",
+            "length": 10,
+            "byteLength": 10,
+            "unicodeByteLength": 20,
+            "decimals": 0
+          }
+        ]
+      },
+      {
+        "name": "IT_PROJECTION",
+        "type": "TABLE",
+        "length": 0,
+        "byteLength": 30,
+        "unicodeByteLength": 60,
+        "decimals": 0,
+        "recordTypeName": "RODPS_REPL_T_PROJECTION",
+        "fields": [
+          {
+            "name": "FIELDNAME",
+            "type": "CHAR",
+            "length": 30,
+            "byteLength": 30,
+            "unicodeByteLength": 60,
+            "decimals": 0
+          }
+        ]
+      },
+      {
+        "name": "IT_SELECT",
+        "type": "TABLE",
+        "length": 0,
+        "byteLength": 123,
+        "unicodeByteLength": 246,
+        "decimals": 0,
+        "recordTypeName": "RODPS_REPL_T_SELECTION",
+        "fields": [
+          {
+            "name": "FIELDNAME",
+            "type": "CHAR",
+            "length": 30,
+            "byteLength": 30,
+            "unicodeByteLength": 60,
+            "decimals": 0
+          },
+          {
+            "name": "SIGN",
+            "type": "CHAR",
+            "length": 1,
+            "byteLength": 1,
+            "unicodeByteLength": 2,
+            "decimals": 0
+          },
+          {
+            "name": "OPT",
+            "type": "CHAR",
+            "length": 2,
+            "byteLength": 2,
+            "unicodeByteLength": 4,
+            "decimals": 0
+          },
+          {
+            "name": "LOW",
+            "type": "CHAR",
+            "length": 45,
+            "byteLength": 45,
+            "unicodeByteLength": 90,
+            "decimals": 0
+          },
+          {
+            "name": "HIGH",
+            "type": "CHAR",
+            "length": 45,
+            "byteLength": 45,
+            "unicodeByteLength": 90,
+            "decimals": 0
+          }
+        ]
+      }
+    ],
+    "values": [
+      [],
+      [],
+      []
+    ]
+  }
+}

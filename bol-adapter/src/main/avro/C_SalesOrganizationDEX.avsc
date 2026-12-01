@@ -1,0 +1,44 @@
+{
+  "type": "record",
+  "name": "CSALESORGANIZATIONDEX",
+  "namespace": "com.eadx.bol.odptokafka.adapter.sample",
+  "doc": "Sample table C_SalesOrganizationDEX, the value record of topic CPT_CSALESORGANIZATIONDEX. Fields and key are inferred from public SAP documentation (SAP Help, CDS Views for Sales: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/ee6ff9b281d8448f96b4fe6c89f2bdc8/87fae757dc3bf032e10000000a441470.html) and are not verified against a system.",
+  "fields": [
+    {
+      "name": "SALESORGANIZATION",
+      "doc": "Sales organization, the key (CHAR 4).",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "SALESORGANIZATIONCURRENCY",
+      "doc": "Statistics currency of the sales organization (CUKY 5).",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "COMPANYCODE",
+      "doc": "Company code of the sales organization (CHAR 4).",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "INTERCOMPANYBILLINGCUSTOMER",
+      "doc": "Customer number for intercompany billing (CHAR 10).",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}
